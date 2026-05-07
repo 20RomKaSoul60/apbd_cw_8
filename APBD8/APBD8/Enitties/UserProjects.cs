@@ -1,0 +1,22 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+namespace APBD8.Enitties;
+[PrimaryKey(nameof(UserId), nameof(ProjectId))]
+[Table("UserProjects")]
+public class UserProjects
+{
+    
+    public int UserId { get; set; }
+    public int ProjectId { get; set; }
+    
+    [Column(TypeName = "date")]
+    public DateTime JoinDate { get; set; }
+    
+    
+    [ForeignKey(nameof(UserId))]
+    public User User { get; set; } = null!;
+    
+    [ForeignKey(nameof(ProjectId))]
+    public Project Project { get; set; } = null!;
+}
